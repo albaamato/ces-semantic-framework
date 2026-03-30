@@ -1,0 +1,5 @@
+comment_id,asset_id,source_type,raw_text,annotated_label,model_score,context_label,cultural_relevance,contextual_accessibility
+C001,Asset_ArchaeologicalSite_01,online_review,The site is impressive and the reconstruction makes the story believable.,Belief,0.82,Urban accessibility context,0.90,0.80
+C002,Asset_ArchaeologicalSite_01,social_media_post,"Interesting visuals, but I am not sure the representation is historically accurate.",Neutrality,0.61,Urban accessibility context,0.90,0.80
+C003,Asset_ArchaeologicalSite_01,visitor_comment,A compelling and trustworthy presentation of the site.,Belief,0.78,Urban accessibility context,0.90,0.80
+C004,Asset_ArchaeologicalSite_01,forum_comment,This looks manipulated and not fully convincing.,Disbelief,0.45,Urban accessibility context,0.90,0.80

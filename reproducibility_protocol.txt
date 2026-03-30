@@ -1,0 +1,68 @@
+Supplementary Protocol
+for
+A Semantic Decision-Support Framework for the Assessment of Cultural Ecosystem Services
+
+1. Purpose
+This protocol documents the reproducible workflow used in the proof-of-concept scenario described in the manuscript. It is intended to allow replication with alternative cultural heritage assets and comparable digital datasets.
+
+2. Inputs
+The workflow integrates three categories of input:
+(a) descriptive metadata about a cultural asset;
+(b) contextual indicators;
+(c) user-generated textual content.
+
+The synthetic sample provided with this supplementary package illustrates these three categories through a small example dataset.
+
+3. Asset Representation
+The heritage asset is represented as a CulturalAsset instance in the ontology. The asset is associated with:
+- one Context instance;
+- multiple Perception instances;
+- multiple EvaluationCriterion instances.
+
+4. Data Preprocessing
+User-generated textual data are preprocessed through:
+- lowercasing;
+- removal of punctuation and non-informative symbols;
+- tokenization;
+- stop-word removal;
+- optional lemmatization.
+
+5. Annotation Procedure
+Each user-generated comment is manually assigned to one of three classes:
+- Belief
+- Disbelief
+- Neutrality
+
+The annotation follows a dominant-stance rule: each comment is assigned to the class that best represents its prevailing attitude toward the represented cultural content.
+
+6. Perception Analysis
+A transformer-based supervised classification model is fine-tuned on the annotated dataset. Model output is used to derive a perception score for each comment. Scores are aggregated at asset level.
+
+7. Knowledge Graph Construction
+The processed data are transformed into a lightweight knowledge graph using the supplied ontology. The graph includes:
+- the cultural asset;
+- user entities;
+- perception entities;
+- context entity;
+- evaluation criteria.
+
+8. Decision Model
+The worked example uses three criteria:
+- Cultural Relevance (weight 0.45)
+- Perception Score (weight 0.35)
+- Contextual Accessibility (weight 0.20)
+
+All criteria are normalized to the [0,1] interval. The final score is computed as a weighted sum.
+
+9. Sensitivity Analysis
+Weights are perturbed within a ±10% range while preserving normalization. The objective is to check score stability and the absence of rank reversal in the tested setting.
+
+10. Reproducibility Materials Included
+This package contains:
+- ces_ontology.ttl
+- synthetic_sample.csv
+- ontology_diagram.png
+- README.txt
+
+11. Notes
+The synthetic sample is illustrative and does not reproduce platform-specific data. It is intended solely to document the logic of the workflow in a replicable form.
